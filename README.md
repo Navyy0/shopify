@@ -26,6 +26,8 @@ A multi-tenant Node.js + Express backend service that integrates with Shopify AP
 
 The following diagram illustrates the runtime components and flows for the Shopify sync service.
 
+<div align="center">
+
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
   <style>
     .box { fill:#ffffff; stroke:#0f4c5c; stroke-width:1.6; rx:8; }
@@ -46,7 +48,7 @@ The following diagram illustrates the runtime components and flows for the Shopi
   <text x="42" y="62" class="body">Routes: auth, tenants, webhooks, sync</text>
   <text x="42" y="78" class="muted">Entry points for HTTP and webhook events</text>
 
-  <!-- Middle column (scheduler + sync) -->
+  <!-- Middle column -->
   <rect x="310" y="18" width="220" height="58" class="box" />
   <text x="324" y="36" class="title">Scheduler</text>
   <text x="324" y="52" class="body">ENABLE_SCHEDULER, SYNC_INTERVAL_MINUTES</text>
@@ -67,7 +69,6 @@ The following diagram illustrates the runtime components and flows for the Shopi
   <!-- Arrows -->
   <path class="arrow" d="M248 61 L310 61" />
   <path class="arrow" d="M530 61 L602 61" />
-
   <path class="arrow" d="M420 76 L420 92" />
   <path class="arrow" d="M530 118 L602 118" />
 
@@ -76,6 +77,8 @@ The following diagram illustrates the runtime components and flows for the Shopi
   <text x="42" y="196" class="title">Legend</text>
   <text x="42" y="214" class="muted">Scheduler writes run summaries to `webhookLog` (topic: sync / sync_error). For multi-instance deployments use leader election or external cron.</text>
 </svg>
+
+</div>
 
 ---
 
