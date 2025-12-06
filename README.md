@@ -27,58 +27,9 @@ A multi-tenant Node.js + Express backend service that integrates with Shopify AP
 The following diagram illustrates the runtime components and flows for the Shopify sync service.
 
 <div align="center">
-
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
-  <style>
-    .box { fill:#ffffff; stroke:#0f4c5c; stroke-width:1.6; rx:8; }
-    .title { font-family: Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; fill:#072b34; }
-    .body { font-family: Arial, Helvetica, sans-serif; font-size:12px; fill:#0f4c5c; }
-    .muted { font-size:11px; fill:#3b6a76; }
-    .arrow { stroke:#3b6a76; stroke-width:1.4; fill:none; marker-end: url(#a); }
-  </style>
-  <defs>
-    <marker id="a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0 0 L7 3 L0 6 z" fill="#3b6a76" />
-    </marker>
-  </defs>
-
-  <!-- Left column -->
-  <rect x="28" y="22" width="220" height="78" class="box" />
-  <text x="42" y="44" class="title">App / API (Express)</text>
-  <text x="42" y="62" class="body">Routes: auth, tenants, webhooks, sync</text>
-  <text x="42" y="78" class="muted">Entry points for HTTP and webhook events</text>
-
-  <!-- Middle column -->
-  <rect x="310" y="18" width="220" height="58" class="box" />
-  <text x="324" y="36" class="title">Scheduler</text>
-  <text x="324" y="52" class="body">ENABLE_SCHEDULER, SYNC_INTERVAL_MINUTES</text>
-
-  <rect x="310" y="92" width="220" height="58" class="box" />
-  <text x="324" y="110" class="title">Sync Service</text>
-  <text x="324" y="126" class="body">syncTenant(prisma, tenant)</text>
-
-  <!-- Right column -->
-  <rect x="602" y="18" width="240" height="58" class="box" />
-  <text x="616" y="36" class="title">Prisma / PostgreSQL</text>
-  <text x="616" y="52" class="body">tenant, webhookLog, products, orders</text>
-
-  <rect x="602" y="92" width="240" height="58" class="box" />
-  <text x="616" y="110" class="title">Shopify API</text>
-  <text x="616" y="126" class="body">External calls: products, orders, customers</text>
-
-  <!-- Arrows -->
-  <path class="arrow" d="M248 61 L310 61" />
-  <path class="arrow" d="M530 61 L602 61" />
-  <path class="arrow" d="M420 76 L420 92" />
-  <path class="arrow" d="M530 118 L602 118" />
-
-  <!-- Legend -->
-  <rect x="28" y="176" width="814" height="68" rx="6" fill="#f7fcfe" stroke="#e6f3f6" />
-  <text x="42" y="196" class="title">Legend</text>
-  <text x="42" y="214" class="muted">Scheduler writes run summaries to `webhookLog` (topic: sync / sync_error). For multi-instance deployments use leader election or external cron.</text>
-</svg>
-
+  <img src="./architecture.png" alt="Architecture Diagram" width="900"/>
 </div>
+
 
 ---
 
